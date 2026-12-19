@@ -1,0 +1,71 @@
+@font-face{font-family:Burbank;src:url("../media/burbank.ttf");font-display:swap}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+html,body{margin:0;position:fixed;inset:0;overflow:hidden;color:white;background:#020719;font-family:Arial,sans-serif}
+body{display:grid;place-items:center}
+main{position:relative;container-type:size;isolation:isolate;overflow:hidden;width:min(100vw,152.381vh);height:min(100vh,65.625vw);background:#071b37}
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:8/5){main{width:100vw;height:100vh}}
+#backdrop,#player,#controls,#game,#loading,#rotate,.plate,.menu{position:absolute;inset:0;width:100%;height:100%;border:0}
+#backdrop,.plate{background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+#backdrop{background-image:url('m/home0.jpg')}
+#player{object-fit:fill;pointer-events:none;opacity:0}
+button,input{border:none;margin:0;padding:0;font:inherit;color:inherit;background:none;cursor:pointer;position:absolute;border-radius:.7cqw}
+button:focus-visible,input:focus-visible{outline:.22cqw solid white;outline-offset:.14cqw}
+button.hit:active{background:#ffffff1f}
+#news{left:2.65%;top:12.1%;width:22.6%;height:19.1%;border-radius:1.22cqw;text-align:left;box-shadow:0 .3cqw .85cqw #01153359;background:#092336;isolation:isolate}
+main:not([data-scene=home]):not([data-scene=dance]) #news{display:none}
+#news:active{transform:scale(.975)}
+#art,#art:after,#art span,#art img,.dots{position:absolute;display:block;pointer-events:none}
+#art,#art:after,#art span{inset:0}
+#art{overflow:hidden;border-radius:inherit;background:#044046}
+.castle{background:url('../media/castle.webp') center 47% / 144% auto;filter:hue-rotate(-47deg) saturate(1.3)}
+.flare{background:radial-gradient(ellipse at 69% 43%,white 0%,#37ffaf 21%,#02bb805c 41%,transparent 62%),linear-gradient(110deg,#001828c9,transparent)}
+#art img{width:77%;top:2%;left:32%;filter:drop-shadow(0 0 .4cqw #0cff96);animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.08) translateY(-.9%)}}
+#art:after{content:'';background:linear-gradient(12deg,#00111df5 3%,#01192d97 29%,transparent 63%);box-shadow:inset 0 0 0 .08cqw #ffffff4d;border-radius:inherit}
+.pan{opacity:0;transition:opacity .44s}
+.second{background:linear-gradient(105deg,#051844,#154fd000 56%),url('../media/grid1.jpg') 7.7% 25% / 492% auto}
+.third{background:url('../media/strike.jpg') 49% 39% / 153% auto}
+#news[data-n="1"] .second,#news[data-n="2"] .third{opacity:1}
+#news:before{content:"";position:absolute;inset:-.42cqw;border-radius:1.62cqw;box-shadow:0 0 0 .21cqw #b8fff0,0 0 .97cqw .2cqw #41ffba96;opacity:0;transition:opacity .15s}
+#news:is(:focus-visible,:hover,.hint):before{opacity:1}
+#news strong,#news .live{position:absolute;left:5.4%;bottom:14%;font:2.23cqw/.96 Burbank;letter-spacing:.01em;transform:skew(-7deg);text-shadow:0 .09cqw .22cqw #0715338c}
+#news .live{bottom:auto;top:9%;background:#070f20ac;border-radius:.42cqw;padding:.24cqw .53cqw;font:bold .8cqw Arial;transform:none;letter-spacing:.025em}
+.live:before{display:inline-block;content:'';width:.57cqw;height:.57cqw;background:#ff3947;border-radius:50%;margin-right:.3cqw;vertical-align:6%}
+#news .dots{display:flex;bottom:6.7%;left:5.4%;gap:.23cqw}
+.dots i{width:.48cqw;height:.48cqw;border-radius:.4cqw;background:#fff8;transition:width .2s}
+.dots i.active{width:1.05cqw;background:white}
+#game{background:transparent;z-index:6}
+#loading,#rotate{display:flex;align-items:center;justify-content:center;background:linear-gradient(#030b2b99,#030f31d9),url("../media/island.jpg") center 18%/cover;font:4.5cqw Burbank;gap:.38em;z-index:5}
+#loading i{width:.86em;height:.86em;border-radius:50%;border:.09em solid white;border-bottom-color:#ffffff45;animation:spin .82s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rotate{display:none}@media(orientation:portrait){#rotate{display:flex;z-index:12;font-size:6vw}}
+#status{position:absolute;bottom:10%;left:50%;transform:translateX(-50%) skew(-5deg);font:2cqw Burbank;background:#031333e8;text-align:center;white-space:nowrap;padding:.65cqw 2cqw;border-radius:.5cqw;pointer-events:none;z-index:8}
+.tile{background-repeat:no-repeat;background-color:#1463ad;border-radius:.68cqw}
+.tile.current{box-shadow:0 0 0 .26cqw #ffe924}
+.tile.chosen,.tile:hover{outline:.19cqw solid white;outline-offset:.23cqw;z-index:1}
+.tile:active{transform:scale(.96)}
+.locked{filter:brightness(.55) saturate(.48)}
+.locked:after{content:'';position:absolute;inset:0;background:linear-gradient(-50deg,#012864ad,transparent)}
+.tag{position:absolute;font:700 1.12cqw Arial;color:white;text-shadow:0 .08em .2em #012}
+.menu{background:#031333a6;z-index:2;display:grid;place-items:center}
+.sheet{background:linear-gradient(135deg,#082951,#031736);min-width:31cqw;max-width:66cqw;max-height:86%;padding:2cqw;border-radius:1.2cqw;display:flex;flex-direction:column;gap:.6cqw;box-shadow:0 1cqw 4cqw #0006}
+.sheet h2{font:2.6cqw Burbank;margin:0 0 .65cqw;transform:skew(-6deg)}
+.sheet button,.sheet input{position:relative;background:#99d4ff36;padding:.88cqw 1.25cqw;text-align:left;font:bold 1.35cqw Arial}
+.sheet input{cursor:text;user-select:text;-webkit-user-select:text}
+.sheet button:hover,.sheet button:active{background:white;color:#081631}
+.sheet button[aria-pressed=true]{color:#ffeb39}
+.sheet button[aria-pressed=true]:hover{color:#081631}
+.sheet button img{height:4.5cqw;vertical-align:middle;margin-right:1cqw}
+.sheet .row{display:flex;gap:.65cqw}
+.sheet .row button{font:1.6cqw Burbank;text-align:center;flex:1}
+.sheet .row button img{display:block;height:11cqw;margin:0 auto .4cqw;border-radius:.5cqw}
+.sheet .close{background:#d9e6ff;color:#081631;text-align:center}
+.equipCheck{background:#fff9;border-radius:.65cqw;color:#041c36;text-align:center;font:900 1.45cqw Arial;line-height:5.65cqh;position:absolute}
+#controls div,.plate{pointer-events:none}
+#controls .menu,#controls .sheet,#controls .row{pointer-events:auto}
+#controls .plate,#controls .mask{pointer-events:none}
+.mask{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+
+
+
